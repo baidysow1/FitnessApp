@@ -1,18 +1,20 @@
-package org.baidy.fitnessapp
+package com.example.fitnessapp
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.fitnessapp.Perfil
-import com.example.fitnessapp.ProfileScreen
 import org.baidy.fitnessapp.ui.theme.FitnessAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,15 +23,41 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FitnessAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ProfileScreen(
-                        perfil = Perfil(),
-                        onEditar = {},
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                FitnessApp()
             }
         }
     }
 }
 
+@Composable
+fun FitnessApp() {
+    var perfil by remember { mutableStateOf(Perfil()) }
+    var editant by remember { mutableStateOf(false) }
+
+    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        val modifier = Modifier
+            .padding(innerPadding)
+            .imePadding()
+
+        if (editant) {
+            // El botó enrere del mòbil també cancel·la
+            BackHandler { editant = false }
+
+            EditProfileScreen(
+                perfil = perfil,
+                onGuardar = { nouPerfil ->
+                    perfil = nouPerfil
+                    editant = false
+                },
+                onCancelar = { editant = false },
+                modifier = modifier
+            )
+        } else {
+            ProfileScreen(
+                perfil = perfil,
+                onEditar = { editant = true },
+                modifier = modifier
+            )
+        }
+    }
+}
