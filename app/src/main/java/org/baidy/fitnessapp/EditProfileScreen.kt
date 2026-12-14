@@ -1,4 +1,4 @@
-package com.example.fitnessapp
+package org.baidy.fitnessapp
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

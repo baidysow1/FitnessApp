@@ -1,4 +1,4 @@
-package com.example.fitnessapp
+package org.baidy.fitnessapp
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -18,9 +18,12 @@ import androidx.compose.ui.Modifier
 import org.baidy.fitnessapp.ui.theme.FitnessAppTheme
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
+
         setContent {
             FitnessAppTheme {
                 FitnessApp()
@@ -31,17 +34,29 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun FitnessApp() {
-    var perfil by remember { mutableStateOf(Perfil()) }
-    var editant by remember { mutableStateOf(false) }
 
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+    var perfil by remember {
+        mutableStateOf(Perfil())
+    }
+
+    var editant by remember {
+        mutableStateOf(false)
+    }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize()
+    ) { innerPadding ->
+
         val modifier = Modifier
             .padding(innerPadding)
             .imePadding()
 
         if (editant) {
-            // El botó enrere del mòbil també cancel·la
-            BackHandler { editant = false }
+
+            // El botón atrás cancela la edición
+            BackHandler {
+                editant = false
+            }
 
             EditProfileScreen(
                 perfil = perfil,
@@ -49,13 +64,19 @@ fun FitnessApp() {
                     perfil = nouPerfil
                     editant = false
                 },
-                onCancelar = { editant = false },
+                onCancelar = {
+                    editant = false
+                },
                 modifier = modifier
             )
+
         } else {
+
             ProfileScreen(
                 perfil = perfil,
-                onEditar = { editant = true },
+                onEditar = {
+                    editant = true
+                },
                 modifier = modifier
             )
         }
